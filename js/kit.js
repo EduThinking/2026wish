@@ -52,9 +52,19 @@ window.HY = {};
       uv.push((side ? z : x) / us, t * Math.hypot(b, H) / us);
     }
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const p = j * (nx + 1) + i, q = p + nx + 1; idx.push(p, q, p + 1, q, q + 1, p + 1); }
+    const g0 = new T.BufferGeometry();
+    g0.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g0.setIndex(idx); g0.computeVertexNormals();
+    // 삼각형마다 기왓골 방향을 정한다(추녀마루에서 무늬가 어긋나지 않게)
+    const nor = g0.attributes.normal.array, P = [], N = [], U = [];
+    for (let k = 0; k < idx.length; k += 3) {
+      const t3 = [idx[k], idx[k + 1], idx[k + 2]];
+      const cx = (pos[t3[0] * 3] + pos[t3[1] * 3] + pos[t3[2] * 3]) / 3, cz = (pos[t3[0] * 3 + 2] + pos[t3[1] * 3 + 2] + pos[t3[2] * 3 + 2]) / 3;
+      const side = kind !== 'gable' && (a - Math.abs(cx)) / hr < 1 - Math.abs(cz) / b;
+      t3.forEach((v) => { P.push(pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]); N.push(nor[v * 3], nor[v * 3 + 1], nor[v * 3 + 2]); U.push((side ? pos[v * 3 + 2] : pos[v * 3]) / us, uv[v * 2 + 1]); });
+    }
+    g0.dispose();
     const g = new T.BufferGeometry();
-    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-    g.computeVertexNormals();
+    g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2));
     return g;
   };
   HY.ridgeLen = (a, b, kind, hr) => { hr = hr || b * 0.95; return kind === 'gable' ? 2 * a : kind === 'paljak' ? 2 * (a - 0.42 * hr) : 2 * (a - hr); };

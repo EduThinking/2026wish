@@ -16,9 +16,9 @@
     M.cloth = [0xb8433a, 0x2f5f8a, 0xd9b44a, 0xf1ece0, 0x4f7f6d].map((c) => HY.mat(c));
     const flat = (hex) => { const m = HY.mat(hex); m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; return m; };
     M.road = flat(0xdccba5); M.court = flat(0xe3d6b6);
-    M.tile = HY.texMat(HY.tex(64, 64, (g, w, h) => {
-      for (let i = 0; i < 2; i++) { const x = i * w / 2, gr = g.createLinearGradient(x, 0, x + w / 2, 0); gr.addColorStop(0, '#2c2e31'); gr.addColorStop(0.28, '#54575a'); gr.addColorStop(0.58, '#787b7e'); gr.addColorStop(1, '#383a3d'); g.fillStyle = gr; g.fillRect(x, 0, w / 2, h); }
-      g.fillStyle = 'rgba(0,0,0,.2)'; for (let y = 0; y < h; y += 16) g.fillRect(0, y, w, 2);
+    M.tile = HY.texMat(HY.tex(128, 128, (g, w, h) => {
+      for (let i = 0; i < 2; i++) { const x = i * w / 2, gr = g.createLinearGradient(x, 0, x + w / 2, 0); gr.addColorStop(0, '#1f2124'); gr.addColorStop(0.16, '#35373a'); gr.addColorStop(0.42, '#6f7275'); gr.addColorStop(0.6, '#8b8e91'); gr.addColorStop(0.82, '#55585b'); gr.addColorStop(1, '#232528'); g.fillStyle = gr; g.fillRect(x, 0, w / 2, h); }
+      g.fillStyle = 'rgba(0,0,0,.07)'; for (let y = 0; y < h; y += 64) g.fillRect(0, y, w, 3);
     }), { side: T.DoubleSide, roughness: 0.8 });
     M.block = HY.texMat(HY.tex(128, 64, (g, w, h) => {
       g.fillStyle = '#b9b2a2'; g.fillRect(0, 0, w, h); const r = HY.rng(7);
@@ -208,7 +208,7 @@
     for (let k = 0; k < 2; k++) HY.box(5, 0.5 - k * 0.25, 0.9, M.stone2, st, JX, 0.25 - k * 0.125 + (k ? 0.12 : 0), JZ - 6.45 - k * 0.9);
     HY.hall(st, M, { x: JX, y: 1.0, z: JZ, w: 11, d: 8, h: 4.4, rh: 3.6, kind: 'paljak', open: true, col: M.red, band: M.green, pl: 0, over: 2.2, lift: 0.9 });
     [-1, 1].forEach((s) => { HY.box(11, 0.16, 0.16, M.red, st, JX, 2.0, JZ + s * 4); HY.box(0.16, 0.16, 8, M.red, st, JX + s * 5.5, 2.0, JZ); });
-    const sign = HY.add(new T.PlaneGeometry(3.2, 1.1), new T.MeshBasicMaterial({ map: HY.tex(256, 88, (g, w, h) => { g.fillStyle = '#1b1a18'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a85a'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); g.fillStyle = '#f3ecd8'; g.font = '700 54px "Gowun Batang","Nanum Myeongjo",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('普信閣', w / 2, h / 2 + 3); }) }), S, JX, 5.78, JZ - 4.45, 0);
+    const sign = HY.add(new T.PlaneGeometry(3.2, 1.1), new T.MeshBasicMaterial({ map: HY.tex(256, 88, (g, w, h) => { g.fillStyle = '#1b1a18'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a85a'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); g.fillStyle = '#f3ecd8'; g.font = '700 54px "Gowun Batang","Nanum Myeongjo",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('普信閣', w / 2, h / 2 + 3); }) }), S, JX, 4.78, JZ - 4.32, 0);
     sign.rotation.y = Math.PI;
     // 종과 당목(움직이므로 합치지 않는다)
     const bellG = HY.group(S, JX + 0.6, 5.5, JZ);
